@@ -1,0 +1,182 @@
+.task-card {
+  background: var(--trello-card-bg);
+  border-radius: var(--trello-radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--trello-shadow-sm);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 3px solid transparent;
+  user-select: none;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--trello-shadow-md);
+  background: #fafbfc;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card[draggable="true"] {
+  cursor: grab;
+}
+
+.task-card--dragging {
+  opacity: 0.5;
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: 0 12px 30px rgba(9, 30, 66, 0.25);
+}
+
+.task-card__content h4 {
+  color: var(--trello-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+  letter-spacing: -0.1px;
+}
+
+.task-card__description {
+  margin-top: 6px;
+  color: var(--trello-text-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task-card__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.task-card__priority {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.task-card__priority--high {
+  background: rgba(235, 90, 70, 0.12);
+  color: #cf513d;
+  border: 1px solid rgba(235, 90, 70, 0.25);
+}
+
+.task-card__priority--medium {
+  background: rgba(242, 214, 0, 0.18);
+  color: #8a7500;
+  border: 1px solid rgba(242, 214, 0, 0.3);
+}
+
+.task-card__priority--low {
+  background: rgba(97, 189, 79, 0.12);
+  color: #519839;
+  border: 1px solid rgba(97, 189, 79, 0.25);
+}
+
+.task-card--priority:has(.task-card__priority--high) {
+  border-left-color: #eb5a46;
+}
+
+.task-card--priority:has(.task-card__priority--medium) {
+  border-left-color: #f2d600;
+}
+
+.task-card--priority:has(.task-card__priority--low) {
+  border-left-color: #61bd4f;
+}
+
+.task-card__date {
+  color: var(--trello-text-muted);
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.task-card__date::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e6c84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+}
+
+.task-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(9, 30, 66, 0.06);
+  cursor: default;
+}
+
+.task-card__button {
+  flex: 1;
+  min-width: 68px;
+  padding: 6px 10px;
+  border: 1px solid var(--trello-border);
+  border-radius: var(--trello-radius-sm);
+  background: #ffffff;
+  color: var(--trello-text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: var(--trello-transition);
+  cursor: pointer;
+}
+
+.task-card__button:hover {
+  background: #f4f5f7;
+  color: var(--trello-text);
+  border-color: rgba(9, 30, 66, 0.2);
+}
+
+.task-card__button--danger:hover {
+  background: rgba(235, 90, 70, 0.08);
+  border-color: rgba(235, 90, 70, 0.25);
+  color: #eb5a46;
+}
+
+.task-card__button--primary {
+  background: rgba(0, 121, 191, 0.08);
+  border-color: rgba(0, 121, 191, 0.25);
+  color: var(--trello-accent);
+}
+
+.task-card__button--primary:hover {
+  background: var(--trello-accent);
+  border-color: var(--trello-accent);
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .task-card__actions {
+    gap: 4px;
+  }
+
+  .task-card__button {
+    min-width: 0;
+    flex: 1 1 30%;
+    padding: 6px 6px;
+    font-size: 11px;
+  }
+}

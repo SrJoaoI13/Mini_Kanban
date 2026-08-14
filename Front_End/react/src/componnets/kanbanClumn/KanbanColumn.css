@@ -1,0 +1,132 @@
+.kanban-column {
+  background: var(--trello-column-bg);
+  border-radius: var(--trello-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 200px);
+  box-shadow: var(--trello-shadow-sm);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  border-top: 3px solid transparent;
+}
+
+.kanban-column[data-status="todo"] {
+  border-top: 3px solid #eb5a46;
+}
+
+.kanban-column[data-status="in_progress"] {
+  border-top: 3px solid #f2d600;
+}
+
+.kanban-column[data-status="done"] {
+  border-top: 3px solid #61bd4f;
+}
+
+.kanban-column--dragover {
+  background: #dfe7ef;
+  box-shadow:
+    0 0 0 3px rgba(0, 121, 191, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.kanban-column--dragover[data-status="todo"] {
+  border-top-color: #eb5a46;
+  background: rgba(235, 90, 70, 0.08);
+}
+
+.kanban-column--dragover[data-status="in_progress"] {
+  border-top-color: #f2d600;
+  background: rgba(242, 214, 0, 0.1);
+}
+
+.kanban-column--dragover[data-status="done"] {
+  border-top-color: #61bd4f;
+  background: rgba(97, 189, 79, 0.1);
+}
+
+.kanban-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 4px 6px 8px;
+}
+
+.kanban-column__header h3 {
+  color: var(--trello-text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+
+.kanban-column__count {
+  min-width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(9, 30, 66, 0.08);
+  color: var(--trello-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.kanban-column[data-status="todo"] .kanban-column__count {
+  background: rgba(235, 90, 70, 0.15);
+  color: #eb5a46;
+}
+
+.kanban-column[data-status="in_progress"] .kanban-column__count {
+  background: rgba(242, 214, 0, 0.25);
+  color: #8a7500;
+}
+
+.kanban-column[data-status="done"] .kanban-column__count {
+  background: rgba(97, 189, 79, 0.15);
+  color: #61bd4f;
+}
+
+.kanban-column__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 2px;
+  flex: 1;
+  min-height: 60px;
+}
+
+.kanban-column__tasks::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-column__tasks::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-column__tasks::-webkit-scrollbar-thumb {
+  background: rgba(9, 30, 66, 0.15);
+  border-radius: 10px;
+}
+
+.kanban-column__tasks::-webkit-scrollbar-thumb:hover {
+  background: rgba(9, 30, 66, 0.25);
+}
+
+.kanban-column__empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--trello-text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  background: rgba(9, 30, 66, 0.04);
+  border-radius: var(--trello-radius-sm);
+  border: 2px dashed rgba(9, 30, 66, 0.1);
+}
